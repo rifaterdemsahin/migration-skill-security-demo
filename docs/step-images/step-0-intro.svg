@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="monospace">
+  <rect width="800" height="500" fill="#1a1a2e"/>
+  <text x="400" y="35" fill="#00d4aa" text-anchor="middle" font-size="18" font-weight="bold">🎯 Step 0: What's the Problem?</text>
+
+  <rect x="40" y="60" width="340" height="180" rx="10" fill="#16213e" stroke="#e94560" stroke-width="2"/>
+  <text x="210" y="90" fill="#e94560" text-anchor="middle" font-size="14" font-weight="bold">❌ The Three Issues</text>
+  <text x="60" y="120" fill="#e94560" font-size="13">❶ Developers call /migration without name</text>
+  <text x="70" y="140" fill="#a0a0b0" font-size="11">  → unnamed_migration_2026-07-03.sql</text>
+  <text x="60" y="165" fill="#ffa500" font-size="13">❷ Context leakage from prior conversations</text>
+  <text x="70" y="185" fill="#a0a0b0" font-size="11">  → wrong schema details leak into migration</text>
+  <text x="60" y="210" fill="#e94560" font-size="13">❸ Broad tool access → destructive cleanup</text>
+  <text x="70" y="230" fill="#a0a0b0" font-size="11">  → DROP TABLE / DELETE executed accidentally</text>
+
+  <rect x="420" y="60" width="340" height="180" rx="10" fill="#16213e" stroke="#00d4aa" stroke-width="2"/>
+  <text x="590" y="90" fill="#00d4aa" text-anchor="middle" font-size="14" font-weight="bold">✅ The Solution</text>
+  <text x="440" y="120" fill="#00d4aa" font-size="13">❶ argument-hint frontmatter</text>
+  <text x="450" y="140" fill="#a0a0b0" font-size="11">  → CLI enforces argument entry</text>
+  <text x="440" y="165" fill="#00d4aa" font-size="13">❷ context: fork</text>
+  <text x="450" y="185" fill="#a0a0b0" font-size="11">  → clean session, no context leakage</text>
+  <text x="440" y="210" fill="#00d4aa" font-size="13">❸ allowed-tools: write only</text>
+  <text x="450" y="230" fill="#a0a0b0" font-size="11">  → principle of least privilege</text>
+
+  <line x1="210" y1="240" x2="210" y2="300" stroke="#e94560" stroke-width="2"/>
+  <line x1="590" y1="240" x2="590" y2="300" stroke="#00d4aa" stroke-width="2"/>
+  <text x="400" y="270" fill="#a0a0b0" text-anchor="middle" font-size="24">⚔️</text>
+
+  <rect x="100" y="310" width="600" height="80" rx="10" fill="#16213e" stroke="#0f3460" stroke-width="1.5"/>
+  <text x="400" y="338" fill="#e94560" text-anchor="middle" font-size="13" font-weight="bold">💡 Core Insight</text>
+  <text x="120" y="362" fill="#a0a0b0" font-size="12">Without explicit configuration guardrails, the /migration skill operates with full privileges and context —</text>
+  <text x="120" y="380" fill="#a0a0b0" font-size="12">making it vulnerable to naming issues, data leaks, and destructive actions. Three config fields fix it all.</text>
+
+  <rect x="250" y="410" width="300" height="40" rx="8" fill="#0a3d3a" stroke="#00d4aa" stroke-width="1"/>
+  <text x="400" y="435" fill="#00d4aa" text-anchor="middle" font-size="12">🔑 argument-hint + context:fork + allowed-tools</text>
+</svg>

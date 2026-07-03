@@ -1,0 +1,16 @@
+{
+  "name": "migration-skill-security-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive architectural demo: argument-hint, context:fork & allowed-tools for Claude Code migration skill",
+  "scripts": {
+    "start": "node demo.js",
+    "naive": "node demo.js --naive",
+    "resilient": "node demo.js --resilient",
+    "test": "node demo.js"
+  },
+  "keywords": ["claude-code", "migration-skill", "argument-hint", "context-fork", "security"],
+  "license": "MIT",
+  "author": "rifaterdemsahin"
+}

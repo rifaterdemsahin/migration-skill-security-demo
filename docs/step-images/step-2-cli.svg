@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="monospace">
+  <rect width="800" height="520" fill="#1a1a2e"/>
+  <text x="400" y="35" fill="#00d4aa" text-anchor="middle" font-size="18" font-weight="bold">🖥️ Step 2: CLI Benchmark Runner</text>
+
+  <rect x="40" y="55" width="720" height="80" rx="8" fill="#16213e" stroke="#0f3460" stroke-width="1.5"/>
+  <text x="400" y="78" fill="#e94560" text-anchor="middle" font-size="13" font-weight="bold">⚙️ Demo.js — Side-by-Side Execution Engine</text>
+  <text x="60" y="100" fill="#a0a0b0" font-size="12">Loads both skill implementations → runs 5 migration requests each → collects metrics → prints comparison tables</text>
+  <text x="60" y="120" fill="#a0a0b0" font-size="12">Flags: --naive (run naive only) | --resilient (run resilient only) | default (both)</text>
+
+  <rect x="40" y="150" width="350" height="200" rx="8" fill="#16213e" stroke="#e94560" stroke-width="1.5"/>
+  <text x="215" y="175" fill="#e94560" text-anchor="middle" font-size="12" font-weight="bold">❌ Naive Flow</text>
+  <text x="55" y="200" fill="#a0a0b0" font-size="11">Request 1: empty name, clean context</text>
+  <text x="60" y="218" fill="#666" font-size="10">  → unnamed_migration_....sql + context: clean</text>
+  <text x="55" y="238" fill="#a0a0b0" font-size="11">Request 2: has name, unrelated context</text>
+  <text x="60" y="256" fill="#666" font-size="10">  → add_users_table.sql + leaks auth_schema!</text>
+  <text x="55" y="276" fill="#a0a0b0" font-size="11">Request 3: empty name, payment context, delete tool</text>
+  <text x="60" y="294" fill="#666" font-size="10">  → unnamed file + schema leak + destructive executed!</text>
+  <text x="55" y="314" fill="#a0a0b0" font-size="11">Request 5: empty name, analytics context, broad tools</text>
+  <text x="60" y="332" fill="#666" font-size="10">  → all 3 issues triggered!</text>
+
+  <rect x="410" y="150" width="350" height="200" rx="8" fill="#16213e" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="585" y="175" fill="#00d4aa" text-anchor="middle" font-size="12" font-weight="bold">✅ Resilient Flow</text>
+  <text x="425" y="200" fill="#a0a0b0" font-size="11">Request 1: empty name → BLOCKED</text>
+  <text x="430" y="218" fill="#666" font-size="10">  → MissingArgumentError: migration_name required</text>
+  <text x="425" y="238" fill="#a0a0b0" font-size="11">Request 2: has name, unrelated context → FORKED</text>
+  <text x="430" y="256" fill="#666" font-size="10">  → add_users_table.sql + clean public schema</text>
+  <text x="425" y="276" fill="#a0a0b0" font-size="11">Request 3: empty name → BLOCKED early</text>
+  <text x="430" y="294" fill="#666" font-size="10">  → No file, no leak, no destructive action</text>
+  <text x="425" y="314" fill="#a0a0b0" font-size="11">Request 5: empty name → BLOCKED early</text>
+  <text x="430" y="332" fill="#666" font-size="10">  → Same protection applied uniformly</text>
+
+  <rect x="40" y="370" width="720" height="60" rx="8" fill="#0a3d3a" stroke="#00d4aa" stroke-width="1"/>
+  <text x="400" y="393" fill="#00d4aa" text-anchor="middle" font-size="13" font-weight="bold">📊 CLI Output: Side-by-Side Comparison Table</text>
+  <text x="60" y="415" fill="#a0a0b0" font-size="12">Coordinator Interventions: 3-5 → 0-1 | Context Leakages: 3 → 0 | Destructive Actions: 2 → 0 | Tokens: -65%</text>
+
+  <rect x="100" y="445" width="600" height="55" rx="8" fill="#3d1a2a" stroke="#e94560" stroke-width="1"/>
+  <text x="400" y="465" fill="#e94560" text-anchor="middle" font-size="12" font-weight="bold">🪙 Input Token Stats & Context Efficiency</text>
+  <text x="120" y="485" fill="#a0a0b0" font-size="11">Naive: 615 tokens (full context + no arg hints) | Resilient: 210 tokens (fork + validation) | 65.9% reduction</text>
+  <text x="120" y="498" fill="#a0a0b0" font-size="11">████████████████████ savings ░░░░░░░░░░░░░░░░░░░░</text>
+</svg>

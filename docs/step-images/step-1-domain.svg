@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="monospace">
+  <rect width="800" height="500" fill="#1a1a2e"/>
+  <text x="400" y="35" fill="#00d4aa" text-anchor="middle" font-size="18" font-weight="bold">🏗️ Step 1: Domain Modeling & Typed Errors</text>
+
+  <rect x="40" y="55" width="720" height="90" rx="8" fill="#16213e" stroke="#0f3460" stroke-width="1.5"/>
+  <text x="400" y="78" fill="#e94560" text-anchor="middle" font-size="13" font-weight="bold">🔍 Domain Model — Duck-Typed Contract</text>
+  <text x="60" y="100" fill="#a0a0b0" font-size="12">Both NaiveSkill and ResilientSkill implement the same interface:</text>
+  <text x="60" y="120" fill="#00d4aa" font-size="12">  async process(request: MigrationRequest) → MigrationResult</text>
+  <text x="60" y="138" fill="#a0a0b0" font-size="12">Coordinator calls whichever implementation interchangeably.</text>
+
+  <rect x="40" y="160" width="230" height="160" rx="8" fill="#16213e" stroke="#e94560" stroke-width="1.5"/>
+  <text x="155" y="185" fill="#e94560" text-anchor="middle" font-size="12" font-weight="bold">❌ Typed Errors (Naive)</text>
+  <text x="55" y="208" fill="#a0a0b0" font-size="11">⚠️ MissingArgumentError →</text>
+  <text x="60" y="223" fill="#666" font-size="10">   recoverable: true</text>
+  <text x="55" y="243" fill="#a0a0b0" font-size="11">⚠️ ContextLeakageError →</text>
+  <text x="60" y="258" fill="#666" font-size="10">   recoverable: true</text>
+  <text x="55" y="278" fill="#a0a0b0" font-size="11">⚠️ DestructiveActionError →</text>
+  <text x="60" y="293" fill="#666" font-size="10">   recoverable: false</text>
+  <text x="55" y="310" fill="#a0a0b0" font-size="11">📤 Raw exceptions bubble up!</text>
+
+  <rect x="285" y="160" width="230" height="160" rx="8" fill="#16213e" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="400" y="185" fill="#00d4aa" text-anchor="middle" font-size="12" font-weight="bold">✅ Structured Escalation</text>
+  <text x="300" y="208" fill="#a0a0b0" font-size="11">🔹 argument-hint → MissingArgumentError</text>
+  <text x="305" y="223" fill="#666" font-size="10">   caught, returned in result.errors[]</text>
+  <text x="300" y="243" fill="#a0a0b0" font-size="11">🔹 context:fork → no ContextLeakageError</text>
+  <text x="305" y="258" fill="#666" font-size="10">   prevented at source</text>
+  <text x="300" y="278" fill="#a0a0b0" font-size="11">🔹 allowed-tools → DestructiveActionError</text>
+  <text x="305" y="293" fill="#666" font-size="10">   blocked, returned in result.errors[]</text>
+  <text x="300" y="310" fill="#a0a0b0" font-size="11">📥 Structured {status, files, errors} result</text>
+
+  <rect x="530" y="160" width="230" height="160" rx="8" fill="#16213e" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="645" y="185" fill="#00d4aa" text-anchor="middle" font-size="12" font-weight="bold">🏛️ Why It Works</text>
+  <text x="545" y="208" fill="#a0a0b0" font-size="11">recoverable: true →</text>
+  <text x="550" y="223" fill="#666" font-size="10">  skill retries locally</text>
+  <text x="545" y="243" fill="#a0a0b0" font-size="11">recoverable: false →</text>
+  <text x="550" y="258" fill="#666" font-size="10">  coordinator escalates</text>
+  <text x="545" y="278" fill="#a0a0b0" font-size="11">structured result →</text>
+  <text x="550" y="293" fill="#666" font-size="10">  no crash, clean state</text>
+  <text x="545" y="310" fill="#a0a0b0" font-size="11">No raw throws →</text>
+  <text x="550" y="325" fill="#666" font-size="10">  coordinator stays clean</text>
+
+  <rect x="40" y="340" width="720" height="70" rx="8" fill="#0a3d3a" stroke="#00d4aa" stroke-width="1"/>
+  <text x="400" y="365" fill="#00d4aa" text-anchor="middle" font-size="13" font-weight="bold">💡 Architectural Seam: Typed Errors as Contracts</text>
+  <text x="60" y="388" fill="#a0a0b0" font-size="12">Errors carry code, recoverable flag, and details — so callers (coordinators) can programmatically decide:</text>
+  <text x="60" y="405" fill="#a0a0b0" font-size="12">"Is this transient? Retry. Is this fatal? Escalate with structured context."</text>
+
+  <text x="400" y="470" fill="#666" text-anchor="middle" font-size="11">📁 src/domain.js → src/skill-naive.js + src/skill-resilient.js → src/coordinator.js</text>
+</svg>

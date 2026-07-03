@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="20" fill="#1a1a2e"/>
+  <rect x="20" y="25" width="60" height="50" rx="6" fill="none" stroke="#00d4aa" stroke-width="3"/>
+  <rect x="28" y="35" width="44" height="4" rx="2" fill="#00d4aa"/>
+  <rect x="28" y="45" width="30" height="4" rx="2" fill="#00d4aa"/>
+  <rect x="28" y="55" width="20" height="4" rx="2" fill="#00d4aa"/>
+  <text x="50" y="18" font-family="monospace" font-size="10" fill="#e94560" text-anchor="middle" font-weight="bold">/migration</text>
+</svg>

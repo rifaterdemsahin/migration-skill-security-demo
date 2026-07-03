@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" font-family="monospace" font-size="13">
+  <rect width="900" height="650" fill="#1a1a2e"/>
+  <text x="450" y="30" fill="#00d4aa" text-anchor="middle" font-size="16" font-weight="bold">📐 UML Class Diagram — Migration Skill Architecture</text>
+
+  <!-- MigrationRequest -->
+  <rect x="30" y="50" width="240" height="130" rx="6" fill="#16213e" stroke="#0f3460" stroke-width="2"/>
+  <rect x="30" y="50" width="240" height="28" rx="6" fill="#0f3460"/>
+  <text x="150" y="69" fill="#e94560" text-anchor="middle" font-weight="bold">MigrationRequest</text>
+  <text x="40" y="95" fill="#a0a0b0">+ name: string</text>
+  <text x="40" y="113" fill="#a0a0b0">+ contextHistory: array</text>
+  <text x="40" y="131" fill="#a0a0b0">+ requestedTools: string[]</text>
+  <line x1="30" y1="140" x2="270" y2="140" stroke="#0f3460"/>
+  <text x="40" y="158" fill="#a0a0b0">+ constructor(config)</text>
+
+  <!-- MigrationResult -->
+  <rect x="330" y="50" width="240" height="130" rx="6" fill="#16213e" stroke="#0f3460" stroke-width="2"/>
+  <rect x="330" y="50" width="240" height="28" rx="6" fill="#0f3460"/>
+  <text x="450" y="69" fill="#e94560" text-anchor="middle" font-weight="bold">MigrationResult</text>
+  <text x="340" y="95" fill="#a0a0b0">+ status: string</text>
+  <text x="340" y="113" fill="#a0a0b0">+ files: string[]</text>
+  <text x="340" y="131" fill="#a0a0b0">+ errors: MigrationError[]</text>
+  <line x1="330" y1="140" x2="570" y2="140" stroke="#0f3460"/>
+  <text x="340" y="158" fill="#a0a0b0">+ constructor(config)</text>
+
+  <!-- MigrationError -->
+  <rect x="630" y="50" width="240" height="145" rx="6" fill="#16213e" stroke="#0f3460" stroke-width="2"/>
+  <rect x="630" y="50" width="240" height="28" rx="6" fill="#0f3460"/>
+  <text x="750" y="69" fill="#e94560" text-anchor="middle" font-weight="bold">MigrationError</text>
+  <text x="640" y="95" fill="#a0a0b0">+ code: string</text>
+  <text x="640" y="113" fill="#a0a0b0">+ recoverable: boolean</text>
+  <text x="640" y="131" fill="#a0a0b0">+ details: object</text>
+  <line x1="630" y1="140" x2="870" y2="140" stroke="#0f3460"/>
+  <text x="640" y="158" fill="#a0a0b0">+ constructor(msg, opts)</text>
+  <text x="640" y="180" fill="#888" font-size="11">▲ MissingArgumentError</text>
+  <text x="640" y="195" fill="#888" font-size="11">▲ ContextLeakageError</text>
+  <text x="640" y="210" fill="#888" font-size="11">▲ DestructiveActionError</text>
+
+  <!-- <<interface>> Skill -->
+  <rect x="30" y="230" width="260" height="100" rx="6" fill="#16213e" stroke="#00d4aa" stroke-width="2" stroke-dasharray="5,3"/>
+  <rect x="30" y="230" width="260" height="28" rx="6" fill="#0a3d3a"/>
+  <text x="160" y="249" fill="#00d4aa" text-anchor="middle" font-weight="bold">«interface» Skill</text>
+  <text x="40" y="280" fill="#a0a0b0">+ process(request):</text>
+  <text x="40" y="298" fill="#a0a0b0">    MigrationResult</text>
+
+  <!-- NaiveSkill -->
+  <rect x="30" y="370" width="260" height="150" rx="6" fill="#16213e" stroke="#e94560" stroke-width="2"/>
+  <rect x="30" y="370" width="260" height="28" rx="6" fill="#3d1a2a"/>
+  <text x="160" y="389" fill="#e94560" text-anchor="middle" font-weight="bold">❌ NaiveSkill</text>
+  <text x="40" y="415" fill="#a0a0b0">- fs: FileSystem</text>
+  <text x="40" y="433" fill="#a0a0b0">- schemaService: SchemaService</text>
+  <text x="40" y="451" fill="#a0a0b0">- tools: ToolExecutionService</text>
+  <line x1="30" y1="460" x2="290" y2="460" stroke="#e94560"/>
+  <text x="40" y="478" fill="#a0a0b0">+ process(request): Result</text>
+  <text x="40" y="496" fill="#a0a0b0">  (no validation, full context,</text>
+  <text x="40" y="512" fill="#a0a0b0">   all tools permitted)</text>
+
+  <!-- ResilientSkill -->
+  <rect x="350" y="370" width="280" height="150" rx="6" fill="#16213e" stroke="#00d4aa" stroke-width="2"/>
+  <rect x="350" y="370" width="280" height="28" rx="6" fill="#0a3d3a"/>
+  <text x="490" y="389" fill="#00d4aa" text-anchor="middle" font-weight="bold">✅ ResilientSkill</text>
+  <text x="360" y="415" fill="#a0a0b0">- fs: FileSystem</text>
+  <text x="360" y="433" fill="#a0a0b0">- tools: ToolExecutionService(['write'])</text>
+  <line x1="350" y1="460" x2="630" y2="460" stroke="#00d4aa"/>
+  <text x="360" y="478" fill="#a0a0b0">+ process(request): Result</text>
+  <text x="360" y="496" fill="#a0a0b0">  (argument-hint validation,</text>
+  <text x="360" y="512" fill="#a0a0b0">   context:fork isolation,</text>
+  <text x="360" y="528" fill="#a0a0b0">   allowed-tools: write only)</text>
+
+  <!-- Arrow: interface to implementations -->
+  <defs>
+    <marker id="arrowHollow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="none" stroke="#00d4aa" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrowFilled" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e94560"/>
+    </marker>
+  </defs>
+
+  <!-- Dependency arrows -->
+  <line x1="160" y1="330" x2="160" y2="368" stroke="#00d4aa" stroke-width="1.5" marker-end="url(#arrowHollow)"/>
+  <line x1="490" y1="330" x2="490" y2="368" stroke="#00d4aa" stroke-width="1.5" marker-end="url(#arrowFilled)" stroke-dasharray="5,3"/>
+
+  <!-- Coordinator -->
+  <rect x="30" y="560" width="260" height="80" rx="6" fill="#16213e" stroke="#e94560" stroke-width="2"/>
+  <rect x="30" y="560" width="260" height="28" rx="6" fill="#3d1a2a"/>
+  <text x="160" y="579" fill="#e94560" text-anchor="middle" font-weight="bold">Coordinator</text>
+  <text x="40" y="605" fill="#a0a0b0">+ skill: Skill (duck-typed)</text>
+  <text x="40" y="623" fill="#a0a0b0">+ runAll(): aggregated metrics</text>
+
+  <!-- Infrastructure -->
+  <rect x="350" y="560" width="280" height="80" rx="6" fill="#16213e" stroke="#0f3460" stroke-width="2"/>
+  <rect x="350" y="560" width="280" height="28" rx="6" fill="#0f3460"/>
+  <text x="490" y="579" fill="#e94560" text-anchor="middle" font-weight="bold">Infrastructure</text>
+  <text x="360" y="605" fill="#a0a0b0">• FileSystem  • SchemaService</text>
+  <text x="360" y="623" fill="#a0a0b0">• ToolExecutionService</text>
+
+  <line x1="290" y1="600" x2="348" y2="600" stroke="#0f3460" stroke-width="1.5" marker-end="url(#arrowFilled)"/>
+
+  <!-- Legend -->
+  <rect x="700" y="560" width="170" height="80" rx="6" fill="#16213e" stroke="#333" stroke-width="1"/>
+  <text x="785" y="580" fill="#a0a0b0" text-anchor="middle" font-size="11">Legend</text>
+  <rect x="710" y="590" width="12" height="12" fill="#e94560"/>
+  <text x="730" y="601" fill="#a0a0b0" font-size="11">Naive (anti-pattern)</text>
+  <rect x="710" y="610" width="12" height="12" fill="#00d4aa"/>
+  <text x="730" y="621" fill="#a0a0b0" font-size="11">Resilient (solution)</text>
+</svg>

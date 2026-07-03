@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 750" font-family="monospace" font-size="13">
+  <rect width="900" height="750" fill="#1a1a2e"/>
+  <text x="450" y="30" fill="#00d4aa" text-anchor="middle" font-size="16" font-weight="bold">⚡ Workflow Sequence — Naive (❌) vs Resilient (✅)</text>
+
+  <!-- Time axis labels -->
+  <text x="150" y="60" fill="#e94560" text-anchor="middle" font-weight="bold">❌ Naive Skill</text>
+  <text x="750" y="60" fill="#00d4aa" text-anchor="middle" font-weight="bold">✅ Resilient Skill</text>
+
+  <!-- Coordinator swimlane -->
+  <rect x="30" y="65" width="30" height="660" rx="4" fill="#e94560" opacity="0.3"/>
+  <text x="45" y="400" fill="#e94560" text-anchor="middle" font-size="11" transform="rotate(-90,45,400)">Coordinator</text>
+  <rect x="870" y="65" width="30" height="660" rx="4" fill="#00d4aa" opacity="0.3"/>
+  <text x="885" y="400" fill="#00d4aa" text-anchor="middle" font-size="11" transform="rotate(90,885,400)">Coordinator</text>
+
+  <!-- Naive steps -->
+  <line x1="90" y1="90" x2="90" y2="700" stroke="#e94560" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Resilient steps -->
+  <line x1="810" y1="90" x2="810" y2="700" stroke="#00d4aa" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Step 1: Request received -->
+  <rect x="100" y="100" width="280" height="36" rx="6" fill="#16213e" stroke="#e94560" stroke-width="1.5"/>
+  <text x="240" y="122" fill="#e94560" text-anchor="middle">1️⃣ Receive request</text>
+  <rect x="700" y="100" width="260" height="36" rx="6" fill="#16213e" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="830" y="122" fill="#00d4aa" text-anchor="middle">1️⃣ Receive request</text>
+
+  <!-- Step 2: Args check -->
+  <rect x="100" y="160" width="280" height="36" rx="6" fill="#16213e" stroke="#e94560" stroke-width="1.5"/>
+  <text x="240" y="182" fill="#e94560" text-anchor="middle">2️⃣ ⚠️ No arg validation → unnamed file</text>
+  <rect x="700" y="160" width="260" height="36" rx="6" fill="#16213e" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="830" y="182" fill="#00d4aa" text-anchor="middle">2️⃣ ✅ argument-hint → name required</text>
+
+  <!-- Step 3: Context handling -->
+  <rect x="100" y="230" width="280" height="48" rx="6" fill="#16213e" stroke="#e94560" stroke-width="1.5"/>
+  <text x="240" y="252" fill="#e94560" text-anchor="middle">3️⃣ 🔍 Full context access</text>
+  <text x="240" y="270" fill="#a0a0b0" text-anchor="middle" font-size="11">→ Leaks unrelated schema details</text>
+  <rect x="700" y="230" width="260" height="48" rx="6" fill="#16213e" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="830" y="252" fill="#00d4aa" text-anchor="middle">3️⃣ 🔒 context: fork</text>
+  <text x="830" y="270" fill="#a0a0b0" text-anchor="middle" font-size="11">→ Clean isolated session</text>
+
+  <!-- Step 4: Tool access -->
+  <rect x="100" y="310" width="280" height="48" rx="6" fill="#16213e" stroke="#e94560" stroke-width="1.5"/>
+  <text x="240" y="332" fill="#e94560" text-anchor="middle">4️⃣ 🔓 All tools permitted</text>
+  <text x="240" y="350" fill="#a0a0b0" text-anchor="middle" font-size="11">→ delete/drop/execute allowed</text>
+  <rect x="700" y="310" width="260" height="48" rx="6" fill="#16213e" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="830" y="332" fill="#00d4aa" text-anchor="middle">4️⃣ 🛡️ allowed-tools: write only</text>
+  <text x="830" y="350" fill="#a0a0b0" text-anchor="middle" font-size="11">→ blocks destructive actions</text>
+
+  <!-- Step 5: Outcome -->
+  <rect x="100" y="400" width="280" height="60" rx="6" fill="#3d1a2a" stroke="#e94560" stroke-width="2"/>
+  <text x="240" y="422" fill="#e94560" text-anchor="middle" font-weight="bold">❌ BAD OUTCOME</text>
+  <text x="240" y="440" fill="#a0a0b0" text-anchor="middle" font-size="11">• Unnamed migration files</text>
+  <text x="240" y="455" fill="#a0a0b0" text-anchor="middle" font-size="11">• Wrong schema in migration</text>
+  <rect x="700" y="400" width="260" height="60" rx="6" fill="#0a3d3a" stroke="#00d4aa" stroke-width="2"/>
+  <text x="830" y="422" fill="#00d4aa" text-anchor="middle" font-weight="bold">✅ GOOD OUTCOME</text>
+  <text x="830" y="440" fill="#a0a0b0" text-anchor="middle" font-size="11">• Meaningful migration names</text>
+  <text x="830" y="455" fill="#a0a0b0" text-anchor="middle" font-size="11">• Clean, correct migrations</text>
+
+  <!-- Coordinator intervention arrows - Naive -->
+  <text x="50" y="440" fill="#e94560" font-size="20">🚨</text>
+  <line x1="65" y1="430" x2="100" y2="430" stroke="#e94560" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="50" y="500" fill="#e94560" font-size="20">🚨</text>
+  <line x1="65" y1="490" x2="100" y2="490" stroke="#e94560" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="50" y="560" fill="#e94560" font-size="20">🚨</text>
+  <line x1="65" y1="550" x2="100" y2="550" stroke="#e94560" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Coordinator intervention arrows - Resilient -->
+  <text x="840" y="500" fill="#00d4aa" font-size="14">✓</text>
+
+  <!-- Metric comparison at bottom -->
+  <rect x="100" y="510" width="280" height="120" rx="8" fill="#1a1a2e" stroke="#e94560" stroke-width="1.5"/>
+  <text x="240" y="535" fill="#e94560" text-anchor="middle" font-weight="bold">📊 Naive Metrics</text>
+  <text x="115" y="558" fill="#a0a0b0">Coordinator Interventions:  3-5×</text>
+  <text x="115" y="578" fill="#a0a0b0">Context Leakages:          3-4 incidents</text>
+  <text x="115" y="598" fill="#a0a0b0">Destructive Actions:       2-3 executed</text>
+  <text x="115" y="618" fill="#a0a0b0">Input Token Cost:          HIGH</text>
+
+  <rect x="700" y="510" width="260" height="120" rx="8" fill="#1a1a2e" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="830" y="535" fill="#00d4aa" text-anchor="middle" font-weight="bold">📊 Resilient Metrics</text>
+  <text x="715" y="558" fill="#a0a0b0">Coordinator Interventions: 0-1×</text>
+  <text x="715" y="578" fill="#a0a0b0">Context Leakages:          0</text>
+  <text x="715" y="598" fill="#a0a0b0">Destructive Actions:       0 (blocked)</text>
+  <text x="715" y="618" fill="#a0a0b0">Input Token Cost:          -65% ↓</text>
+
+  <!-- Connecting arrows -->
+  <defs>
+    <marker id="arrowR" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#00d4aa"/>
+    </marker>
+    <marker id="arrowN" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#e94560"/>
+    </marker>
+  </defs>
+
+  <line x1="240" y1="136" x2="240" y2="158" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrowN)"/>
+  <line x1="240" y1="196" x2="240" y2="228" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrowN)"/>
+  <line x1="240" y1="278" x2="240" y2="308" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrowN)"/>
+
+  <line x1="830" y1="136" x2="830" y2="158" stroke="#00d4aa" stroke-width="1.5" marker-end="url(#arrowR)"/>
+  <line x1="830" y1="196" x2="830" y2="228" stroke="#00d4aa" stroke-width="1.5" marker-end="url(#arrowR)"/>
+  <line x1="830" y1="278" x2="830" y2="308" stroke="#00d4aa" stroke-width="1.5" marker-end="url(#arrowR)"/>
+
+  <line x1="240" y1="358" x2="240" y2="398" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrowN)"/>
+  <line x1="830" y1="358" x2="830" y2="398" stroke="#00d4aa" stroke-width="1.5" marker-end="url(#arrowR)"/>
+</svg>
